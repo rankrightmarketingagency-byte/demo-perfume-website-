@@ -1,6 +1,6 @@
 # SÉLVARÉN — The Art of Scent
 
-Standalone static website concept featuring TOM FORD Oud Wood. This independent concept is not affiliated with or endorsed by TOM FORD.
+Standalone luxury fragrance storefront and independent creative concept. The SÉLVARÉN collection, product names, and prices are illustrative. The site is not affiliated with or endorsed by TOM FORD; TOM FORD and Oud Wood are trademarks of their respective owner.
 
 ## Preview locally
 
@@ -13,6 +13,8 @@ The `selvaren` folder is the deployable site root. Import this folder into a sta
 ## Included
 
 - Responsive editorial layout with a translucent glass header 20% taller than before, a continuously illuminated SÉLVARÉN wordmark, and Home/The Fragrance/The Notes/Craftsmanship/Story navigation, organized in an Explore/Follow/Visit footer.
+- Three product cards with bottle imagery, 50 ml and 100 ml size options, price updates, and add-to-bag actions. The shopping bag supports quantity changes, removal, subtotal calculation, and browser-local persistence.
+- Responsive checkout form with basic delivery details and a sample order confirmation. Payment processing and shipping fulfillment are not connected.
 - The 300-frame bottle animation is the opening hero visual, with a slow gold orbit and a brighter amber backdrop. It is scrubbed across a long pinned scroll, eases between frame targets, reverses with scroll direction, prioritizes nearby frames, and uses a reduced-motion fallback.
 - Expanded fragrance storytelling, including a three-part accord section for rosewood/cardamom, oud/sandalwood/vetiver, and tonka/amber.
 - Original 300 JPEG source frames in `assets/frames/` (about 36.7 MB). The frame display uses a centered editorial crop to keep the composition focused on the bottle and outside-edge artefacts out of view; source frames are preserved as supplied.

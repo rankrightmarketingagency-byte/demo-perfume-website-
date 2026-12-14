@@ -194,6 +194,118 @@
     const travel = Math.max(1, film.offsetHeight - window.innerHeight);
     window.scrollTo({ top: film.offsetTop + travel * 0.08, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
   });
+
+  const catalogue = {
+    'oud-wood': { name: 'Oud Wood', image: 'assets/frames/frame_000001.jpg', prices: { 50: 185, 100: 295 } },
+    rosewood: { name: 'Rosewood Veil', image: 'assets/frames/frame_000074.jpg', prices: { 50: 165, 100: 265 } },
+    amber: { name: 'Amber Nocturne', image: 'assets/frames/frame_000188.jpg', prices: { 50: 175, 100: 280 } }
+  };
+  const bagDrawer = document.querySelector('.bag-drawer');
+  const bagScrim = document.querySelector('.bag-scrim');
+  const bagItems = document.querySelector('.bag-items');
+  const bagEmpty = document.querySelector('.bag-empty');
+  const bagSummary = document.querySelector('.bag-summary');
+  const checkoutDialog = document.querySelector('.checkout-dialog');
+  const money = (amount) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(amount);
+  let bag = [];
+  try {
+    const saved = JSON.parse(localStorage.getItem('selvaren-bag') || '[]');
+    if (Array.isArray(saved)) bag = saved.filter((item) => catalogue[item.id] && ['50', '100'].includes(String(item.size)) && Number.isInteger(item.quantity) && item.quantity > 0);
+  } catch (_) { bag = []; }
+
+  const getSubtotal = () => bag.reduce((sum, item) => sum + catalogue[item.id].prices[item.size] * item.quantity, 0);
+  function renderBag() {
+    const count = bag.reduce((sum, item) => sum + item.quantity, 0);
+    document.querySelectorAll('.bag-count').forEach((badge) => { badge.textContent = String(count); });
+    bagItems.innerHTML = bag.map((item) => {
+      const product = catalogue[item.id];
+      return `<article class="bag-item" data-key="${item.id}-${item.size}"><img src="${product.image}" alt=""><div><h3 class="bag-item-title">${product.name}</h3><p class="bag-item-meta">EAU DE PARFUM · ${item.size} ML</p><div class="bag-quantity"><button type="button" data-quantity="-1" aria-label="Remove one ${product.name}">−</button><span>${item.quantity}</span><button type="button" data-quantity="1" aria-label="Add one ${product.name}">+</button><button class="remove-item" type="button" data-remove>REMOVE</button></div></div><span class="bag-item-price">${money(product.prices[item.size] * item.quantity)}</span></article>`;
+    }).join('');
+    const hasItems = bag.length > 0;
+    bagEmpty.hidden = hasItems;
+    bagSummary.hidden = !hasItems;
+    document.querySelector('.bag-subtotal').textContent = money(getSubtotal());
+    document.querySelector('.checkout-total strong').textContent = money(getSubtotal());
+    localStorage.setItem('selvaren-bag', JSON.stringify(bag));
+  }
+  function openBag() {
+    renderBag();
+    bagScrim.hidden = false;
+    requestAnimationFrame(() => bagScrim.classList.add('is-visible'));
+    bagDrawer.classList.add('is-open');
+    bagDrawer.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('bag-active');
+    document.querySelector('.bag-close').focus();
+  }
+  function closeBag() {
+    bagDrawer.classList.remove('is-open');
+    bagScrim.classList.remove('is-visible');
+    bagDrawer.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('bag-active');
+    window.setTimeout(() => { if (!bagDrawer.classList.contains('is-open')) bagScrim.hidden = true; }, 380);
+  }
+  document.querySelector('.bag-trigger').addEventListener('click', openBag);
+  document.querySelector('.bag-close').addEventListener('click', closeBag);
+  document.querySelector('.continue-shopping').addEventListener('click', closeBag);
+  bagScrim.addEventListener('click', closeBag);
+  document.querySelectorAll('[data-add]').forEach((button) => button.addEventListener('click', () => {
+    const id = button.dataset.add;
+    const size = document.querySelector(`#size-${id}`).value;
+    const existing = bag.find((item) => item.id === id && item.size === size);
+    if (existing) existing.quantity += 1;
+    else bag.push({ id, size, quantity: 1 });
+    renderBag();
+    openBag();
+  }));
+  document.querySelectorAll('.size-select').forEach((select) => select.addEventListener('change', () => {
+    const id = select.id.replace('size-', '');
+    const productId = id === 'oud' ? 'oud-wood' : id;
+    const card = select.closest('.product-card');
+    card.querySelector('.product-price').textContent = money(catalogue[productId].prices[select.value]);
+  }));
+  bagItems.addEventListener('click', (event) => {
+    const row = event.target.closest('.bag-item');
+    if (!row) return;
+    const [id, size] = row.dataset.key.split('-');
+    const item = bag.find((entry) => entry.id === id && entry.size === size);
+    if (!item) return;
+    if (event.target.closest('[data-remove]')) bag = bag.filter((entry) => entry !== item);
+    else if (event.target.closest('[data-quantity]')) {
+      item.quantity += Number(event.target.closest('[data-quantity]').dataset.quantity);
+      if (item.quantity < 1) bag = bag.filter((entry) => entry !== item);
+    } else return;
+    renderBag();
+  });
+  document.querySelector('.checkout-button').addEventListener('click', () => {
+    closeBag();
+    checkoutDialog.showModal();
+    document.querySelector('.checkout-close').focus();
+  });
+  document.querySelector('.checkout-close').addEventListener('click', () => checkoutDialog.close());
+  checkoutDialog.addEventListener('click', (event) => { if (event.target === checkoutDialog) checkoutDialog.close(); });
+  document.querySelector('.checkout-form').addEventListener('submit', (event) => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    if (!form.reportValidity()) return;
+    const firstName = new FormData(form).get('firstName').trim();
+    const reference = `SEL-${Date.now().toString().slice(-7)}`;
+    form.hidden = true;
+    const success = document.querySelector('.order-success');
+    success.hidden = false;
+    success.querySelector('h2').innerHTML = `Thank you, ${firstName}<br><em>for choosing us.</em>`;
+    success.querySelector('.order-reference').textContent = `Your sample order ${reference} has been recorded in this preview.`;
+    bag = [];
+    renderBag();
+  });
+  document.querySelector('.success-close').addEventListener('click', () => {
+    checkoutDialog.close();
+    document.querySelector('.checkout-form').hidden = false;
+    document.querySelector('.order-success').hidden = true;
+    document.querySelector('.checkout-form').reset();
+  });
+  document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeBag(); });
+  renderBag();
+
   reducedMotion.addEventListener?.('change', () => {
     if (reducedMotion.matches) {
       wantedFrame = easedFrame = 1;

@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0a0908">
-  <meta name="description" content="SÉLVARÉN — The art of scent. An independent cinematic study of TOM FORD Oud Wood.">
-  <title>SÉLVARÉN — The Art of Scent</title>
+  <meta name="description" content="Discover the SÉLVARÉN fragrance collection: a considered selection of Eau de Parfum, presented through an immersive scroll-driven fragrance film.">
+  <title>SÉLVARÉN — Fragrance Collection</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=Italiana&display=swap" rel="stylesheet">
@@ -18,9 +18,10 @@
     <a class="wordmark" href="#top" aria-label="Sélvarén, back to top">SÉLVARÉN<span>®</span></a>
     <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><i></i><i></i></button>
     <nav class="nav" aria-label="Main navigation">
-      <a href="#top">Home</a><a href="#fragrance">The fragrance</a><a href="#notes">The Notes</a><a href="#craft">Craftsmanship</a><a href="#story">The story</a>
+      <a href="#top">Home</a><a href="#shop">Shop</a><a href="#fragrance">The fragrance</a><a href="#notes">The Notes</a><a href="#craft">Craftsmanship</a><a href="#story">The story</a>
     </nav>
     <a class="edition" href="#fragrance">A fragrance study <span>01 / 01</span></a>
+    <button class="bag-trigger" type="button" aria-label="Open shopping bag">BAG <span class="bag-count" aria-live="polite">0</span></button>
   </header>
 
   <main>
@@ -69,6 +70,35 @@
       </div>
     </section>
 
+    <section class="shop" id="shop" aria-labelledby="shop-title">
+      <div class="shop-heading reveal">
+        <p class="eyebrow">THE SÉLVARÉN COLLECTION</p>
+        <h2 id="shop-title">Find your<br><em>signature.</em></h2>
+        <p>Three studies in warmth, woods, and light. Choose a scent and make it your own.</p>
+      </div>
+      <div class="product-grid">
+        <article class="product-card reveal" data-product="oud-wood">
+          <a class="product-image" href="#fragrance" aria-label="View Oud Wood fragrance"><img src="assets/frames/frame_000001.jpg" alt="Oud Wood fragrance bottle" loading="lazy"><span class="product-tag">THE ORIGINAL STUDY</span><span class="quick-view">EAU DE PARFUM</span></a>
+          <div class="product-info"><div><p class="product-family">SÉLVARÉN · 01</p><h3>Oud Wood</h3></div><span class="product-price">$185</span></div>
+          <p class="product-description">Smoky woods, cardamom, and a quiet trail of amber.</p>
+          <div class="product-actions"><label class="size-select-label" for="size-oud">SIZE</label><select class="size-select" id="size-oud" aria-label="Oud Wood size"><option value="50">50 ml</option><option value="100">100 ml · $295</option></select><button class="add-to-bag" type="button" data-add="oud-wood">Add to bag <span>↗</span></button></div>
+        </article>
+        <article class="product-card reveal" data-product="rosewood">
+          <a class="product-image product-image-two" href="#notes" aria-label="Explore Rosewood Veil fragrance"><img src="assets/frames/frame_000074.jpg" alt="Rosewood Veil fragrance bottle" loading="lazy"><span class="product-tag">A BRIGHTER OPENING</span><span class="quick-view">EAU DE PARFUM</span></a>
+          <div class="product-info"><div><p class="product-family">SÉLVARÉN · 02</p><h3>Rosewood Veil</h3></div><span class="product-price">$165</span></div>
+          <p class="product-description">Rosewood and spice softened by a warm, delicate heart.</p>
+          <div class="product-actions"><label class="size-select-label" for="size-rosewood">SIZE</label><select class="size-select" id="size-rosewood" aria-label="Rosewood Veil size"><option value="50">50 ml</option><option value="100">100 ml · $265</option></select><button class="add-to-bag" type="button" data-add="rosewood">Add to bag <span>↗</span></button></div>
+        </article>
+        <article class="product-card reveal" data-product="amber">
+          <a class="product-image product-image-three" href="#notes" aria-label="Explore Amber Nocturne fragrance"><img src="assets/frames/frame_000188.jpg" alt="Amber Nocturne fragrance bottle" loading="lazy"><span class="product-tag">A DEEPER IMPRESSION</span><span class="quick-view">EAU DE PARFUM</span></a>
+          <div class="product-info"><div><p class="product-family">SÉLVARÉN · 03</p><h3>Amber Nocturne</h3></div><span class="product-price">$175</span></div>
+          <p class="product-description">Tonka and golden amber meet a long, smoky wood accord.</p>
+          <div class="product-actions"><label class="size-select-label" for="size-amber">SIZE</label><select class="size-select" id="size-amber" aria-label="Amber Nocturne size"><option value="50">50 ml</option><option value="100">100 ml · $280</option></select><button class="add-to-bag" type="button" data-add="amber">Add to bag <span>↗</span></button></div>
+        </article>
+      </div>
+      <p class="shop-note">Complimentary delivery on orders over $150 · A considered gift with every order</p>
+    </section>
+
     <section class="notes" id="fragrance">
       <div class="notes-image"><div class="orb orb-one"></div><div class="orb orb-two"></div><span class="image-caption">A COMPOSITION IN AMBER LIGHT</span></div>
       <div class="notes-copy reveal">
@@ -111,6 +141,7 @@
         <h2 id="footer-explore">EXPLORE</h2>
         <ul>
           <li><a href="#top">Home</a></li>
+          <li><a href="#shop">Shop</a></li>
           <li><a href="#fragrance">The fragrance</a></li>
           <li><a href="#notes">The Notes</a></li>
           <li><a href="#craft">Craftsmanship</a></li>
@@ -136,6 +167,27 @@
       <div class="footer-bottom"><span>© 2026 SÉLVARÉN — ORIGINAL CONCEPT &amp; DESIGN</span><a href="#top">BACK TO TOP ↑</a></div>
     </div>
   </footer>
+  <div class="bag-scrim" hidden></div>
+  <aside class="bag-drawer" aria-label="Shopping bag" aria-hidden="true">
+    <div class="bag-header"><div><p class="eyebrow">YOUR SELECTION</p><h2>Your bag <span class="bag-count">0</span></h2></div><button class="bag-close" type="button" aria-label="Close shopping bag">×</button></div>
+    <div class="bag-items" aria-live="polite"></div>
+    <div class="bag-empty"><p>Your bag is waiting<br><em>for a signature scent.</em></p><button class="continue-shopping" type="button">Continue exploring</button></div>
+    <div class="bag-summary" hidden><p><span>Subtotal</span><strong class="bag-subtotal">$0</strong></p><small>Shipping and taxes calculated at checkout.</small><button class="checkout-button" type="button">Continue to checkout <span>↗</span></button></div>
+  </aside>
+  <dialog class="checkout-dialog" aria-labelledby="checkout-title">
+    <form class="checkout-form">
+      <button class="checkout-close" type="button" aria-label="Close checkout">×</button>
+      <p class="eyebrow">A SÉLVARÉN ORDER</p><h2 id="checkout-title">Make it<br><em>yours.</em></h2>
+      <p class="checkout-total">Order total <strong>$0</strong></p>
+      <label>EMAIL<input name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+      <div class="checkout-two"><label>FIRST NAME<input name="firstName" autocomplete="given-name" required></label><label>LAST NAME<input name="lastName" autocomplete="family-name" required></label></div>
+      <label>DELIVERY ADDRESS<input name="address" autocomplete="street-address" required></label>
+      <div class="checkout-two"><label>CITY<input name="city" autocomplete="address-level2" required></label><label>POSTAL CODE<input name="postal" autocomplete="postal-code" required></label></div>
+      <button class="place-order" type="submit">Place order <span>↗</span></button>
+      <small class="checkout-disclaimer">This preview records a sample order in this browser. Payment processing is not connected.</small>
+    </form>
+    <div class="order-success" hidden><p class="eyebrow">ORDER RECEIVED</p><h2>Thank you<br><em>for choosing us.</em></h2><p class="order-reference"></p><button class="success-close" type="button">Return to the collection</button></div>
+  </dialog>
   <script src="script.js" defer></script>
 </body>
 </html>
