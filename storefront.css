@@ -61,3 +61,8 @@
 .footer .brand-type strong { background:none; color:#49341e; -webkit-text-fill-color:#49341e; animation:none; }
 .footer .brand-type small { -webkit-text-fill-color:#87663a; color:#87663a; }
 .topbar .store-icon:focus-visible,.favorite:focus-visible,.whatsapp-float:focus-visible { outline:2px solid #d2a75d; outline-offset:3px; }
+.whatsapp-float::before { content:""; position:absolute; inset:0; border:2px solid #48d58b; border-radius:inherit; pointer-events:none; animation:whatsapp-ripple 2.2s ease-out infinite; }
+.whatsapp-float svg { animation:whatsapp-ring 2.2s ease-in-out infinite; transform-origin:center; }
+@keyframes whatsapp-ripple { 0% { transform:scale(1); opacity:.75; } 75%,100% { transform:scale(1.28,1.55); opacity:0; } }
+@keyframes whatsapp-ring { 0%,55%,100% { transform:rotate(0); } 62%,74% { transform:rotate(-12deg); } 68%,80% { transform:rotate(12deg); } 86% { transform:rotate(0); } }
+@media(prefers-reduced-motion:reduce) { .whatsapp-float::before,.whatsapp-float svg { animation:none; } }
