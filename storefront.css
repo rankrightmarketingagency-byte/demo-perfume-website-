@@ -66,3 +66,33 @@
 @keyframes whatsapp-ripple { 0% { transform:scale(1); opacity:.75; } 75%,100% { transform:scale(1.28,1.55); opacity:0; } }
 @keyframes whatsapp-ring { 0%,55%,100% { transform:rotate(0); } 62%,74% { transform:rotate(-12deg); } 68%,80% { transform:rotate(12deg); } 86% { transform:rotate(0); } }
 @media(prefers-reduced-motion:reduce) { .whatsapp-float::before,.whatsapp-float svg { animation:none; } }
+
+/* Animated gold signature in the header */
+.topbar .gulzar-mark { position:relative; }
+.topbar .gulzar-mark::after {
+  display:block; content:""; position:absolute; left:36px; right:0; bottom:-4px;
+  height:2px; border-radius:100%;
+  background:linear-gradient(90deg,transparent,#b68a47,#fff1c5,#b68a47,transparent);
+  background-size:200% 100%; box-shadow:0 0 7px #d4a55866;
+  animation:signature-sweep 1.8s linear infinite; pointer-events:none;
+}
+.topbar .brand-emblem svg { animation:emblem-dance 1.8s ease-in-out infinite; transform-origin:50% 60%; }
+.topbar .brand-spark {
+  position:absolute; width:7px; height:7px; top:2px; right:-2px;
+  background:#fff1bd; clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);
+  animation:spark-flash 1.8s ease-in-out infinite; pointer-events:none;
+}
+.topbar .brand-type strong { animation:signature-text 1.8s linear infinite; }
+.topbar .brand-type small { animation:signature-caption 1.8s ease-in-out infinite; }
+@keyframes signature-sweep { from { background-position:200% 0; } to { background-position:0 0; } }
+@keyframes emblem-dance {
+  0%,100% { transform:rotate(0) scale(1); filter:drop-shadow(0 0 3px #b98b45); }
+  35% { transform:rotate(-6deg) scale(1.08); filter:drop-shadow(0 0 8px #f1c677); }
+  65% { transform:rotate(5deg) scale(1.04); filter:drop-shadow(0 0 5px #e2b76c); }
+}
+@keyframes spark-flash { 0%,100% { opacity:.25; transform:scale(.55) rotate(0); } 40% { opacity:1; transform:scale(1.5) rotate(45deg); } 70% { opacity:.55; } }
+@keyframes signature-text { from { background-position:130% 0; } to { background-position:-110% 0; } }
+@keyframes signature-caption { 0%,100% { color:#c6a56e; -webkit-text-fill-color:#c6a56e; } 50% { color:#ffe1a1; -webkit-text-fill-color:#ffe1a1; } }
+@media(prefers-reduced-motion:reduce) {
+  .topbar .gulzar-mark::after,.topbar .brand-emblem svg,.topbar .brand-spark,.topbar .brand-type strong,.topbar .brand-type small { animation:none; }
+}
