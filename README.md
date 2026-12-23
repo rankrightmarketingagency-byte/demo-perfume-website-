@@ -1,6 +1,8 @@
-# SÉLVARÉN — The Art of Scent
+# Gulzar Enterprises — Attar & Perfumer
 
-Standalone luxury fragrance storefront and independent creative concept. The SÉLVARÉN collection, product names, and prices are illustrative. The site is not affiliated with or endorsed by TOM FORD; TOM FORD and Oud Wood are trademarks of their respective owner.
+Standalone fragrance storefront with an animated brand mark, compact product cards, product details, search, category filters, price sorting, saved products and a shopping bag. The four products and prices are illustrative. The original cinematic reference frames retain their original bottle label.
+
+The floating WhatsApp button opens a chat with +91 92128 93005. Checkout remains a sample flow and does not process payments or submit orders.
 
 ## Preview locally
 

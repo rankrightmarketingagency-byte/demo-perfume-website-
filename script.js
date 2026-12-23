@@ -189,28 +189,117 @@
     closeMenu();
   }));
   document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeMenu(); });
-  document.querySelector('[data-start-animation]').addEventListener('click', (event) => {
+  document.querySelector('[data-start-animation]')?.addEventListener('click', (event) => {
     event.preventDefault();
     const travel = Math.max(1, film.offsetHeight - window.innerHeight);
     window.scrollTo({ top: film.offsetTop + travel * 0.08, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
   });
 
   const catalogue = {
-    'oud-wood': { name: 'Oud Wood', image: 'assets/frames/frame_000001.jpg', prices: { 50: 185, 100: 295 } },
-    rosewood: { name: 'Rosewood Veil', image: 'assets/frames/frame_000074.jpg', prices: { 50: 165, 100: 265 } },
-    amber: { name: 'Amber Nocturne', image: 'assets/frames/frame_000188.jpg', prices: { 50: 175, 100: 280 } }
+    'oud-noor': { name: 'Oud Noor', image: 'assets/products/oud-noor.svg', prices: { 6: 899, 12: 1499 } },
+    'rose-mehfil': { name: 'Rose Mehfil', image: 'assets/products/rose-mehfil.svg', prices: { 6: 749, 12: 1249 } },
+    'amber-dusk': { name: 'Amber Dusk', image: 'assets/products/amber-dusk.svg', prices: { 50: 1299, 100: 2199 } },
+    'sandal-mist': { name: 'Sandal Mist', image: 'assets/products/sandal-mist.svg', prices: { 50: 999, 100: 1799 } }
   };
   const bagDrawer = document.querySelector('.bag-drawer');
   const bagScrim = document.querySelector('.bag-scrim');
   const bagItems = document.querySelector('.bag-items');
   const bagEmpty = document.querySelector('.bag-empty');
   const bagSummary = document.querySelector('.bag-summary');
-  const checkoutDialog = document.querySelector('.checkout-dialog');
-  const money = (amount) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(amount);
+  const checkoutDialog = document.querySelector('dialog:not(.product-dialog).checkout-dialog');
+  const cards = [...document.querySelectorAll('.product-card')];
+  const grid = document.querySelector('.product-grid');
+  const category = document.querySelector('.category-filter');
+  const sort = document.querySelector('.sort-products');
+  const search = document.querySelector('.product-search');
+  const searchLabel = document.querySelector('.search-label');
+  const productDialog = document.querySelector('.product-dialog');
+  const dialogSize = productDialog.querySelector('.dialog-size');
+  let selectedProduct = null;
+  function updateDialogPrice() {
+    productDialog.querySelector('.dialog-price').textContent = money(catalogue[selectedProduct].prices[dialogSize.value]);
+  }
+  cards.forEach((card) => card.querySelector('.product-image').addEventListener('click', (event) => {
+    event.preventDefault();
+    selectedProduct = card.dataset.product;
+    const product = catalogue[selectedProduct];
+    const image = productDialog.querySelector('.dialog-product-image');
+    image.src = product.image;
+    image.alt = product.name;
+    productDialog.querySelector('h2').textContent = product.name;
+    productDialog.querySelector('.dialog-category').textContent = card.dataset.category === 'attar' ? 'ATTAR' : 'PERFUME';
+    productDialog.querySelector('.dialog-description').textContent = card.querySelector('.product-description').textContent;
+    dialogSize.replaceChildren(...Object.keys(product.prices).map((size) => new Option(`${size} ml`, size)));
+    dialogSize.value = card.querySelector('.size-select').value;
+    updateDialogPrice();
+    productDialog.showModal();
+  }));
+  dialogSize.addEventListener('change', updateDialogPrice);
+  productDialog.querySelector('.product-close').addEventListener('click', () => productDialog.close());
+  productDialog.addEventListener('click', (event) => { if (event.target === productDialog) productDialog.close(); });
+  productDialog.querySelector('.dialog-add').addEventListener('click', () => {
+    const size = dialogSize.value;
+    const existing = bag.find((item) => item.id === selectedProduct && item.size === size);
+    if (existing) existing.quantity += 1;
+    else bag.push({ id: selectedProduct, size, quantity: 1 });
+    productDialog.close();
+    openBag();
+  });
+  let favorites = [];
+  try {
+    const saved = JSON.parse(localStorage.getItem('gulzar-favorites') || '[]');
+    if (Array.isArray(saved)) favorites = saved.filter((id) => catalogue[id]);
+  } catch (_) { favorites = []; }
+  function updateCollection() {
+    const query = search.value.trim().toLowerCase();
+    const ordered = [...cards];
+    if (sort.value !== 'featured') {
+      const price = (card) => Math.min(...Object.values(catalogue[card.dataset.product].prices));
+      ordered.sort((a, b) => (price(a) - price(b)) * (sort.value === 'low' ? 1 : -1));
+    }
+    let visible = 0;
+    ordered.forEach((card) => {
+      const id = card.dataset.product;
+      const saved = favorites.includes(id);
+      const matches = (category.value === 'all' || (category.value === 'saved' ? saved : card.dataset.category === category.value)) && (!query || card.textContent.toLowerCase().includes(query));
+      card.hidden = !matches;
+      if (matches) visible += 1;
+      const button = card.querySelector('.favorite');
+      button.textContent = saved ? '♥' : '♡';
+      button.setAttribute('aria-pressed', String(saved));
+      grid.append(card);
+    });
+    document.querySelector('.saved-count').textContent = String(favorites.length);
+    document.querySelector('.catalogue-status').textContent = visible ? `${visible} fragrances` : 'No fragrances found. Try another search or collection.';
+    try { localStorage.setItem('gulzar-favorites', JSON.stringify(favorites)); } catch (_) { /* Storage may be unavailable. */ }
+  }
+  document.querySelectorAll('.favorite').forEach((button) => button.addEventListener('click', () => {
+    const id = button.dataset.favorite;
+    favorites = favorites.includes(id) ? favorites.filter((entry) => entry !== id) : [...favorites, id];
+    updateCollection();
+  }));
+  category.addEventListener('change', updateCollection);
+  sort.addEventListener('change', updateCollection);
+  search.addEventListener('input', updateCollection);
+  document.querySelector('.search-trigger').addEventListener('click', () => {
+    searchLabel.hidden = false;
+    category.value = 'all';
+    document.getElementById('shop').scrollIntoView();
+    search.focus({ preventScroll: true });
+    updateCollection();
+  });
+  document.querySelector('.saved-trigger').addEventListener('click', () => {
+    category.value = 'saved';
+    search.value = '';
+    document.getElementById('shop').scrollIntoView();
+    updateCollection();
+  });
+  updateCollection();
+  const money = (amount) => new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(amount);
   let bag = [];
   try {
     const saved = JSON.parse(localStorage.getItem('selvaren-bag') || '[]');
-    if (Array.isArray(saved)) bag = saved.filter((item) => catalogue[item.id] && ['50', '100'].includes(String(item.size)) && Number.isInteger(item.quantity) && item.quantity > 0);
+    if (Array.isArray(saved)) bag = saved.filter((item) => catalogue[item.id]?.prices[item.size] && Number.isInteger(item.quantity) && item.quantity > 0);
   } catch (_) { bag = []; }
 
   const getSubtotal = () => bag.reduce((sum, item) => sum + catalogue[item.id].prices[item.size] * item.quantity, 0);
@@ -219,14 +308,14 @@
     document.querySelectorAll('.bag-count').forEach((badge) => { badge.textContent = String(count); });
     bagItems.innerHTML = bag.map((item) => {
       const product = catalogue[item.id];
-      return `<article class="bag-item" data-key="${item.id}-${item.size}"><img src="${product.image}" alt=""><div><h3 class="bag-item-title">${product.name}</h3><p class="bag-item-meta">EAU DE PARFUM · ${item.size} ML</p><div class="bag-quantity"><button type="button" data-quantity="-1" aria-label="Remove one ${product.name}">−</button><span>${item.quantity}</span><button type="button" data-quantity="1" aria-label="Add one ${product.name}">+</button><button class="remove-item" type="button" data-remove>REMOVE</button></div></div><span class="bag-item-price">${money(product.prices[item.size] * item.quantity)}</span></article>`;
+      return `<article class="bag-item" data-id="${item.id}" data-size="${item.size}"><img src="${product.image}" alt=""><div><h3 class="bag-item-title">${product.name}</h3><p class="bag-item-meta">${item.size} ML</p><div class="bag-quantity"><button type="button" data-quantity="-1" aria-label="Remove one ${product.name}">−</button><span>${item.quantity}</span><button type="button" data-quantity="1" aria-label="Add one ${product.name}">+</button><button class="remove-item" type="button" data-remove>REMOVE</button></div></div><span class="bag-item-price">${money(product.prices[item.size] * item.quantity)}</span></article>`;
     }).join('');
     const hasItems = bag.length > 0;
     bagEmpty.hidden = hasItems;
     bagSummary.hidden = !hasItems;
     document.querySelector('.bag-subtotal').textContent = money(getSubtotal());
     document.querySelector('.checkout-total strong').textContent = money(getSubtotal());
-    localStorage.setItem('selvaren-bag', JSON.stringify(bag));
+    try { localStorage.setItem('selvaren-bag', JSON.stringify(bag)); } catch (_) { /* Storage may be unavailable. */ }
   }
   function openBag() {
     renderBag();
@@ -259,14 +348,13 @@
   }));
   document.querySelectorAll('.size-select').forEach((select) => select.addEventListener('change', () => {
     const id = select.id.replace('size-', '');
-    const productId = id === 'oud' ? 'oud-wood' : id;
     const card = select.closest('.product-card');
-    card.querySelector('.product-price').textContent = money(catalogue[productId].prices[select.value]);
+    card.querySelector('.product-price').textContent = money(catalogue[id].prices[select.value]);
   }));
   bagItems.addEventListener('click', (event) => {
     const row = event.target.closest('.bag-item');
     if (!row) return;
-    const [id, size] = row.dataset.key.split('-');
+    const { id, size } = row.dataset;
     const item = bag.find((entry) => entry.id === id && entry.size === size);
     if (!item) return;
     if (event.target.closest('[data-remove]')) bag = bag.filter((entry) => entry !== item);
@@ -292,7 +380,7 @@
     form.hidden = true;
     const success = document.querySelector('.order-success');
     success.hidden = false;
-    success.querySelector('h2').innerHTML = `Thank you, ${firstName}<br><em>for choosing us.</em>`;
+    success.querySelector('h2').replaceChildren(document.createTextNode(`Thank you, ${firstName}`), document.createElement('br'), Object.assign(document.createElement('em'), { textContent: 'for choosing us.' }));
     success.querySelector('.order-reference').textContent = `Your sample order ${reference} has been recorded in this preview.`;
     bag = [];
     renderBag();
