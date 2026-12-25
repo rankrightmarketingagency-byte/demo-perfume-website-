@@ -247,7 +247,7 @@
   });
   let favorites = [];
   try {
-    const saved = JSON.parse(localStorage.getItem('gulzar-favorites') || '[]');
+    const saved = JSON.parse(localStorage.getItem('asharfi-favorites') || '[]');
     if (Array.isArray(saved)) favorites = saved.filter((id) => catalogue[id]);
   } catch (_) { favorites = []; }
   function updateCollection() {
@@ -271,7 +271,7 @@
     });
     document.querySelector('.saved-count').textContent = String(favorites.length);
     document.querySelector('.catalogue-status').textContent = visible ? `${visible} fragrances` : 'No fragrances found. Try another search or collection.';
-    try { localStorage.setItem('gulzar-favorites', JSON.stringify(favorites)); } catch (_) { /* Storage may be unavailable. */ }
+    try { localStorage.setItem('asharfi-favorites', JSON.stringify(favorites)); } catch (_) { /* Storage may be unavailable. */ }
   }
   document.querySelectorAll('.favorite').forEach((button) => button.addEventListener('click', () => {
     const id = button.dataset.favorite;

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520" fill="none">
+  <defs>
+    <linearGradient id="glass" x1="98" y1="230" x2="270" y2="420" gradientUnits="userSpaceOnUse"><stop stop-color="#6b431e"/><stop offset=".14" stop-color="#dfb875"/><stop offset=".3" stop-color="#98612e"/><stop offset=".72" stop-color="#70441f"/><stop offset=".9" stop-color="#d6ae6b"/><stop offset="1" stop-color="#4b2d17"/></linearGradient>
+    <linearGradient id="gold" x1="126" y1="84" x2="234" y2="160" gradientUnits="userSpaceOnUse"><stop stop-color="#785222"/><stop offset=".28" stop-color="#f1d89d"/><stop offset=".53" stop-color="#b58b47"/><stop offset=".78" stop-color="#f6dfaa"/><stop offset="1" stop-color="#70491e"/></linearGradient>
+    <linearGradient id="label" x1="111" y1="300" x2="248" y2="379" gradientUnits="userSpaceOnUse"><stop stop-color="#f6eddb"/><stop offset="1" stop-color="#d9c49f"/></linearGradient>
+    <filter id="shadow" x="38" y="54" width="284" height="448" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="15"/></filter>
+  </defs>
+  <ellipse cx="180" cy="461" rx="104" ry="18" fill="#573a1d" opacity=".22" filter="url(#shadow)"/>
+  <rect x="136" y="61" width="88" height="91" rx="13" fill="url(#gold)" stroke="#805b2d" stroke-width="2"/>
+  <path d="M145 75h70M145 138h70" stroke="#fff0c9" stroke-opacity=".55" stroke-width="2"/>
+  <rect x="143" y="145" width="74" height="32" rx="5" fill="url(#gold)" stroke="#805b2d" stroke-width="2"/>
+  <path d="M121 166h118c25 0 43 19 46 44l10 186c2 34-17 57-49 60H114c-32-3-51-26-49-60l10-186c3-25 21-44 46-44Z" fill="url(#glass)" stroke="#68451f" stroke-width="3"/>
+  <path d="M88 215c3-22 15-33 34-34h12M82 234l-7 155c-1 20 4 33 15 42" stroke="#fff0d0" stroke-opacity=".66" stroke-width="5" stroke-linecap="round"/>
+  <path d="M272 220c4 35 7 83 8 132" stroke="#fff0d0" stroke-opacity=".28" stroke-width="3" stroke-linecap="round"/>
+  <rect x="101" y="266" width="158" height="113" rx="3" fill="url(#label)" stroke="#9e7a43" stroke-width="2"/>
+  <path d="M112 278h136v89H112z" stroke="#b39058" stroke-opacity=".65"/>
+  <text x="180" y="310" text-anchor="middle" fill="#543d20" font-family="Georgia,serif" font-size="18" letter-spacing="4">ASHARFI</text>
+  <path d="M133 324h94" stroke="#9c7947"/>
+  <text x="180" y="349" text-anchor="middle" fill="#664b28" font-family="Georgia,serif" font-size="14" letter-spacing="2">OUD NOOR</text>
+  <text x="180" y="364" text-anchor="middle" fill="#775d36" font-family="Arial,sans-serif" font-size="7" letter-spacing="2">PURE ATTAR</text>
+</svg>

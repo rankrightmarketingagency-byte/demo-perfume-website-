@@ -1,8 +1,8 @@
-# Gulzar Enterprises — Attar & Perfumer
+# Asharfi Perfumes — Attar & Perfumer
 
-Standalone fragrance storefront with an animated brand mark, compact product cards, product details, search, category filters, price sorting, saved products and a shopping bag. The four products and prices are illustrative. The original cinematic reference frames retain their original bottle label.
+Standalone Asharfi Perfumes storefront with matching animated header and footer marks, a moving fragrance illustration, animated scent-note rows, compact product cards, product details, search, category filters, price sorting, saved products and a shopping bag. The four products and prices are illustrative. The original cinematic reference frames retain their original bottle label.
 
-The floating WhatsApp button opens a chat with +91 92128 93005. Checkout remains a sample flow and does not process payments or submit orders.
+The floating WhatsApp button opens a chat with +91 82871 55155. Checkout remains a sample flow and does not process payments or submit orders.
 
 ## Preview locally
 
